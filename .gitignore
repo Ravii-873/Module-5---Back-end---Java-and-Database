@@ -2,4 +2,4 @@
 .vscode/
 *.class
 drafts/
-target/
+**/target/
