@@ -9,4 +9,8 @@ public class Orders {
     private Long orderId;
     private Double value;
     private String date;
+
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
+    private Customers customer;
 }
