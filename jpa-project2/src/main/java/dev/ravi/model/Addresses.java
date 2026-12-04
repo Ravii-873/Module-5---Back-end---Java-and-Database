@@ -2,7 +2,7 @@ package dev.ravi.model;
 
 import jakarta.persistence.*;
 
-@Entity 
+@Entity
 public class Addresses {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
