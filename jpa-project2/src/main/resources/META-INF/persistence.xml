@@ -6,10 +6,11 @@
              version="3.0">
 
     <persistence-unit name="jpa-project2" transaction-type="RESOURCE_LOCAL">
-        <class>dev.ravi.model.Address</class>
+        <class>dev.ravi.model.Addresses</class>
         <class>dev.ravi.model.Customers</class>
         <class>dev.ravi.model.Orders</class>
         <class>dev.ravi.model.Products</class>
+        <class>dev.ravi.model.ProductOrders</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
