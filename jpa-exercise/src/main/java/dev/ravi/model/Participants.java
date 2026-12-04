@@ -14,6 +14,15 @@ public class Participants {
     @OneToMany(mappedBy = "participant")
     private List<Registrations> registrationsList;
 
+    public Participants(){}
+    public Participants(
+        String name,
+        String email
+    ){
+        this.name = name;
+        this.email = email;
+    }
+
     public Long getParticipantId() {
         return participantId;
     }

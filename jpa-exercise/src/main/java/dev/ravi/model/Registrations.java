@@ -16,6 +16,15 @@ public class Registrations {
     @ManyToOne
     private Participants participant;
 
+    public Registrations(){}
+    public Registrations(
+        Events event,
+        Participants participant
+    ){
+        this.event = event;
+        this.participant = participant;
+    }
+
     public Long getRegistrationId() {
         return registrationId;
     }

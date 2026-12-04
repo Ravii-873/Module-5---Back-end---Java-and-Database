@@ -15,6 +15,17 @@ public class Events {
     @OneToMany(mappedBy = "event")
     private List<Registrations> registrationsList;
 
+    public Events(){}
+    public Events(
+        String name,
+        String date,
+        String place
+    ){
+        this.name = name;
+        this.date = date;
+        this.place = place;
+    }
+    
     public Long getEventId() {
         return eventId;
     }
