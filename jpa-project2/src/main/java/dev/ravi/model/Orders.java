@@ -1,8 +1,9 @@
 package dev.ravi.model;
 
+import java.util.List;
 import jakarta.persistence.*;
 
-@Entity 
+@Entity
 public class Orders {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,4 +14,7 @@ public class Orders {
     @ManyToOne
     @JoinColumn(name = "customer_id")
     private Customers customer;
+
+    @OneToMany(mappedBy = "order")
+    private List<ProductOrders> productOrdersList;
 }
