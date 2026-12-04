@@ -13,4 +13,36 @@ public class Participants {
 
     @OneToMany(mappedBy = "participant")
     private List<Registrations> registrationsList;
+
+    public Long getParticipantId() {
+        return participantId;
+    }
+
+    public void setParticipantId(Long participantId) {
+        this.participantId = participantId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public List<Registrations> getRegistrationsList() {
+        return registrationsList;
+    }
+
+    public void setRegistrationsList(List<Registrations> registrationsList) {
+        this.registrationsList = registrationsList;
+    }
 }
