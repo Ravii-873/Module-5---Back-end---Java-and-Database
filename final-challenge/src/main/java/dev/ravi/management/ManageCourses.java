@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class ManageCourses {
-    public static int manageCourseMenu(){
+    public static int manageCoursesMenu(){
         System.out.println("\n=== Gerenciamento de cursos ===");
         System.out.println("~~~ Escolha uma ação ~~~");
         System.out.println("1. Cadastrar um curso");
@@ -23,7 +23,7 @@ public class ManageCourses {
     
     public static void manageCourses(EntityManager em){
         while (true) {
-            switch(manageCourseMenu()){
+            switch(manageCoursesMenu()){
                 case 1:{
                     String name;
                     String description;
