@@ -6,6 +6,10 @@
              version="3.0">
 
     <persistence-unit name="final-challenge" transaction-type="RESOURCE_LOCAL">
+        <class>dev.ravi.model.Students</class>
+        <class>dev.ravi.model.Courses</class>
+        <class>dev.ravi.model.Enrollments</class>
+        
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/final_challenge_db"/>
