@@ -3,6 +3,7 @@ package dev.ravi.management;
 import dev.ravi.model.Students;
 import dev.ravi.Utilities;
 import jakarta.persistence.*;
+import java.time.LocalDate;
 // import java.util.List;
 
 public class ManageStudents {
@@ -23,6 +24,39 @@ public class ManageStudents {
         while(true) {
             switch(manageStudentsMenu()){
                 case 1:{
+                    String name;
+                    String email;
+                    LocalDate birthdate = null;
+                    int year, month, day;
+
+                    System.out.println("= Cadastrar um aluno =");
+                    System.out.println("Insira os dados do novo aluno:");
+                    System.out.print("  Nome ...................: ");
+                    name = Utilities.scan.nextLine();
+                    System.out.print("  Email ..................: ");
+                    email = Utilities.scan.nextLine();
+                    
+                    System.out.println("  Data de nascimento ...: ");
+                    year = Utilities.readInt(1900, LocalDate.now().getYear(), "    Ano .....: ");
+                    month = Utilities.readInt(1, 12, "    Mês .....: ");
+                    LocalDate auxDate = LocalDate.of(year, month, 1);
+                    day = Utilities.readInt(1, auxDate.lengthOfMonth(), "    Dia .....: ");
+
+                    birthdate = LocalDate.of(year, month, day);
+
+                    Students newStudent = new Students(name, email, birthdate);
+
+                    EntityTransaction trans = em.getTransaction();
+                    try {
+                        trans.begin();
+                        em.persist(newStudent);
+                        trans.commit();
+                    } catch (Exception e) {
+                        if (trans.isActive())
+                            trans.rollback();
+                        e.printStackTrace();
+                    }
+
                     break;
                 }
                 case 2:{
