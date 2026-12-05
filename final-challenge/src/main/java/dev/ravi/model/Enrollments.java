@@ -27,7 +27,7 @@ public class Enrollments {
         System.out.println("    ID: " + student.getId());
         System.out.println("    Nome: " + student.getName());
         System.out.println("    Idade: " + Period.between(student.getBirthdate(), LocalDate.now()).getYears() + " anos");
-        System.out.println("  \nCurso:");
+        System.out.println("  Curso:");
         System.out.println("    ID: " + course.getId());
         System.out.println("    Nome: " + course.getName());
     }
