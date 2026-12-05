@@ -1,7 +1,6 @@
 package dev.ravi.management;
 
 import dev.ravi.model.*;
-import dev.ravi.management.*;
 import dev.ravi.Utilities;
 import jakarta.persistence.EntityManager;
 
@@ -22,6 +21,28 @@ public class ManageEnrollments {
         while(true){
             switch(manageEnrollmentsMenu()){
                 case 1:{
+                    System.out.println("= Matricular aluno em um curso =\n");
+                    int qttStudents = ManageStudents.listStudents(em).size();
+                    int qttCourses = ManageCourses.listCourses(em).size();
+                    
+                    if(qttStudents == 0 && qttCourses == 0)
+                        System.out.println("Não há alunos nem cursos cadastrados; portanto, não é possível realizar matrículas.\n");
+                    else if(qttStudents == 0)
+                        System.out.println("Não há alunos cadastrados; portanto, não é possível realizar matrículas.\n");
+                    else if(qttCourses == 0)
+                        System.out.println("Não há cursos cadastrados; portanto, não é possível realizar matrículas.\n");
+                    if(qttStudents == 0 || qttCourses == 0)
+                        break;
+
+                    Students student = ManageStudents.fetchStudent(em);
+                    System.out.println();
+                    Courses course = ManageCourses.fetchCourse(em);
+                    System.out.println();
+
+                    Enrollments enrollment = new Enrollments(student, course);
+                    System.out.println("[ Matrícula realizada com sucesso! ]");
+                    enrollment.printEnrollment();
+
                     break;
                 }
                 case 2:{
