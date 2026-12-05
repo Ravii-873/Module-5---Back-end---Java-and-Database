@@ -1,5 +1,6 @@
 package dev.ravi.management;
 
+import dev.ravi.model.Courses;
 import dev.ravi.model.Students;
 import dev.ravi.Utilities;
 import jakarta.persistence.*;
@@ -79,6 +80,31 @@ public class ManageStudents {
                     break;
                 }
                 case 3:{
+                    String toSearch = null;
+                    System.out.println("= Buscar alunos por email =");
+                    System.out.println("Insira o email (ou parte deste) do aluno a buscar");
+                    System.out.print("......: ");
+                    toSearch = Utilities.scan.nextLine();
+    
+                    List<Students> searchedStudents = em
+                            .createQuery(
+                                "SELECT s FROM Students s WHERE LOWER(s.email) LIKE :toSearch", 
+                                Students.class
+                            )
+                            .setParameter("toSearch", "%" + toSearch + "%")
+                            .getResultList();
+                    
+                    if(searchedStudents.size() == 0){
+                        System.out.println("Não foram encontrados quaisquer alunos com email similar ao buscado.");
+                        break;
+                    }
+    
+                    System.out.println("Alunos encontrados (" + searchedStudents.size() + "): ");
+                    searchedStudents.forEach(c -> {
+                        c.printStudent();
+                        System.out.println();
+                    });
+
                     break;
                 }
                 case 0:{
