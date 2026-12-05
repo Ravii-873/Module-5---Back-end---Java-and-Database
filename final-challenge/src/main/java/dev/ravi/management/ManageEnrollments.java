@@ -73,10 +73,14 @@ public class ManageEnrollments {
         }
     }
 
-    public static List<Enrollments> listEnrollments(EntityManager em){
-        List<Enrollments> foundEnrollments = em
+    public static List<Enrollments> enrollmentsList(EntityManager em){
+        return em
             .createQuery("SELECT e FROM Enrollments e", Enrollments.class)
             .getResultList();
+    }
+    
+    public static List<Enrollments> listEnrollments(EntityManager em){
+        List<Enrollments> foundEnrollments = enrollmentsList(em);
 
         System.out.println("= Listar matrículas =");
         if(foundEnrollments.size() == 0){
