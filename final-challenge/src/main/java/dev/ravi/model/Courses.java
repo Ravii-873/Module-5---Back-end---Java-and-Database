@@ -23,6 +23,14 @@ public class Courses {
         this.courseHours = courseHours;
     }
     
+    public void printCourse(){
+        System.out.println("  ID ..............: " + id);
+        System.out.println("  Nome ............:" + name);
+        System.out.println("  Descrição:");
+        System.out.println("    " + description);
+        System.out.println("  Carga horária ...: " + courseHours);
+    }
+
     @OneToMany(mappedBy = "course")
     private List<Enrollments> enrollmentsList;
 
