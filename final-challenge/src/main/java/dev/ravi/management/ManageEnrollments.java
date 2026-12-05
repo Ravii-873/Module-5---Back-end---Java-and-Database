@@ -3,7 +3,7 @@ package dev.ravi.management;
 import dev.ravi.model.*;
 import dev.ravi.Utilities;
 import jakarta.persistence.*;
-// import java.util.List;
+import java.util.List;
 
 public class ManageEnrollments {
     public static int manageEnrollmentsMenu(){
@@ -71,5 +71,25 @@ public class ManageEnrollments {
                 }
             }
         }
+    }
+
+    public static List<Enrollments> listEnrollments(EntityManager em){
+        List<Enrollments> foundEnrollments = em
+            .createQuery("SELECT e FROM Enrollments e", Enrollments.class)
+            .getResultList();
+
+        System.out.println("= Listar matrículas =");
+        if(foundEnrollments.size() == 0){
+            System.out.println("Não foram encontrados quaisquer matrículas.");
+            return foundEnrollments;
+        }
+        
+        System.out.println("Matrículas encontrados (" + foundEnrollments.size() + "): ");
+        foundEnrollments.forEach(c -> {
+            c.printEnrollment();
+            System.out.println();
+        });
+
+        return foundEnrollments;
     }
 }
