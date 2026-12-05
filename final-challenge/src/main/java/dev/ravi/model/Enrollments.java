@@ -23,6 +23,7 @@ public class Enrollments {
     }
     
     public void printEnrollment(){
+        System.out.println("  ID da matrícula: " + id);
         System.out.println("  Aluno:");
         System.out.println("    ID: " + student.getId());
         System.out.println("    Nome: " + student.getName());
