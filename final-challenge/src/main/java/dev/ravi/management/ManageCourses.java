@@ -74,7 +74,8 @@ public class ManageCourses {
                     System.out.println("Insira o nome (ou parte deste) do curso a buscar");
                     System.out.print("......: ");
                     toSearch = Utilities.scan.nextLine();
-    
+                    System.out.println();
+
                     List<Courses> searchedCourses = em
                             .createQuery(
                                 "SELECT c FROM Courses c WHERE LOWER(c.name) LIKE :toSearch", 
