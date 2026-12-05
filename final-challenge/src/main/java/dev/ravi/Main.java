@@ -1,5 +1,6 @@
 package dev.ravi;
 
+import dev.ravi.model.*;
 import jakarta.persistence.*;
 
 public class Main {
