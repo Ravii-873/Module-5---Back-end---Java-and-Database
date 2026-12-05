@@ -23,8 +23,8 @@ public class ManageEnrollments {
             switch(manageEnrollmentsMenu()){
                 case 1:{
                     System.out.println("= Matricular aluno em um curso =\n");
-                    int qttStudents = ManageStudents.listStudents(em).size();
-                    int qttCourses = ManageCourses.listCourses(em).size();
+                    int qttStudents = ManageStudents.studentsList(em).size();
+                    int qttCourses = ManageCourses.coursesList(em).size();
                     
                     if(qttStudents == 0 && qttCourses == 0)
                         System.out.println("Não há alunos nem cursos cadastrados; portanto, não é possível realizar matrículas.\n");
