@@ -1,6 +1,7 @@
 package dev.ravi.model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import jakarta.persistence.*;
 
@@ -22,6 +23,14 @@ public class Students {
         this.name = name;
         this.email = email;
         this.birthdate = birthdate;
+    }
+    
+    public void printStudent(){
+        DateTimeFormatter br = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        System.out.println("  ID ............: " + id);
+        System.out.println("  Nome ..........:" + name);
+        System.out.println("  Email .........: " + email);
+        System.out.println("  Nascimento: ...:" + birthdate.format(br));
     }
 
     @OneToMany(mappedBy = "student")
