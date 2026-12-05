@@ -95,10 +95,14 @@ public class ManageCourses {
         }
     }
 
-    public static List<Courses> listCourses(EntityManager em){
-        List<Courses> foundCourses = em
+    public static List<Courses> coursesList(EntityManager em){
+        return em
                 .createQuery("SELECT c FROM Courses c", Courses.class)
                 .getResultList();
+    }
+
+    public static List<Courses> listCourses(EntityManager em){
+        List<Courses> foundCourses = coursesList(em);
 
         System.out.println("= Listar cursos =");
         if(foundCourses.size() == 0){
