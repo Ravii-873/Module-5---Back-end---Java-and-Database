@@ -25,10 +25,9 @@ public class Courses {
     
     public void printCourse(){
         System.out.println("  ID ..............: " + id);
-        System.out.println("  Nome ............:" + name);
-        System.out.println("  Descrição:");
-        System.out.println("    " + description);
-        System.out.println("  Carga horária ...: " + courseHours);
+        System.out.println("  Nome ............: " + name);
+        System.out.println("  Descrição .......: " + description);
+        System.out.println("  Carga horária ...: " + courseHours + " hora(s)");
     }
 
     @OneToMany(mappedBy = "course")
