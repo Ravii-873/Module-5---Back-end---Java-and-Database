@@ -13,6 +13,17 @@ public class Students {
     private String email;
     private LocalDate birthdate;
 
+    public Students(){}
+    public Students(
+        String name,
+        String email,
+        LocalDate birthdate
+    ){
+        this.name = name;
+        this.email = email;
+        this.birthdate = birthdate;
+    }
+
     @OneToMany(mappedBy = "student")
     private List<Enrollments> enrollmentsList;
 

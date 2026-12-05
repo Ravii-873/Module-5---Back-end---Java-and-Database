@@ -10,6 +10,16 @@ public class Enrollments {
     private Long id;
     private LocalDate date;
 
+    public Enrollments(){}
+    public Enrollments(
+        Students student,
+        Courses course
+    ){
+        this.student = student;
+        this.course = course;
+        this.date = LocalDate.now();
+    }
+    
     @ManyToOne
     private Students student;
 

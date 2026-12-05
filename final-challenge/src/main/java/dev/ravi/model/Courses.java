@@ -12,6 +12,17 @@ public class Courses {
     private String description;
     private Integer courseHours;
 
+    public Courses(){}
+    public Courses(
+        String name,
+        String description,
+        Integer courseHours
+    ){
+        this.name = name;
+        this.description = description;
+        this.courseHours = courseHours;
+    }
+    
     @OneToMany(mappedBy = "course")
     private List<Enrollments> enrollmentsList;
 
