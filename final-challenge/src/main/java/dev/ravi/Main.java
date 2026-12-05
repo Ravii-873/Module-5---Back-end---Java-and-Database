@@ -139,6 +139,31 @@ public class Main {
                 break;
             }
             case 3:{
+                String toSearch = null;
+                System.out.println("= Buscar cursos =");
+                System.out.println("Insira o nome (ou parte deste) do curso a buscar");
+                System.out.print("......: ");
+                toSearch = Utilities.scan.nextLine();
+
+                List<Courses> searchedCourses = em
+                        .createQuery(
+                            "SELECT c FROM Courses c WHERE LOWER(c.name) LIKE :toSearch", 
+                            Courses.class
+                        )
+                        .setParameter("toSearch", "%" + toSearch + "%")
+                        .getResultList();
+                
+                if(searchedCourses.size() == 0){
+                    System.out.println("Não foram encontrados quaisquer cursos com nome similar ao buscado.");
+                    break;
+                }
+
+                System.out.println("Cursos encontrados (" + searchedCourses.size() + "): ");
+                searchedCourses.forEach(c -> {
+                    c.printCourse();
+                    System.out.println();
+                });
+
                 break;
             }
             case 0:{
