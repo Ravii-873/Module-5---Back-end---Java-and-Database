@@ -9,7 +9,13 @@ public class Enrollments {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private LocalDate date;
-    
+
+    @ManyToOne
+    private Students student;
+
+    @ManyToOne
+    private Courses course;
+
     public Long getId() {
         return id;
     }

@@ -1,5 +1,6 @@
 package dev.ravi.model;
 
+import java.util.List;
 import jakarta.persistence.*;
 
 @Entity 
@@ -10,7 +11,10 @@ public class Courses {
     private String name;
     private String description;
     private Integer courseHours;
-    
+
+    @OneToMany(mappedBy = "course")
+    private List<Enrollments> enrollmentsList;
+
     public Long getId() {
         return id;
     }

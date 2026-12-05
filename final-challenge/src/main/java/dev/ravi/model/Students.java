@@ -1,6 +1,7 @@
 package dev.ravi.model;
 
 import java.time.LocalDate;
+import java.util.List;
 import jakarta.persistence.*;
 
 @Entity 
@@ -11,6 +12,9 @@ public class Students {
     private String name;
     private String email;
     private LocalDate birthdate;
+
+    @OneToMany(mappedBy = "student")
+    private List<Enrollments> enrollmentsList;
 
     public Long getId() {
         return id;
