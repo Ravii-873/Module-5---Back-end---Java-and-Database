@@ -5,6 +5,8 @@ import dev.ravi.Utilities;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class ManageStudents {
     public static int manageStudentsMenu(){
@@ -122,4 +124,32 @@ public class ManageStudents {
         return foundStudents;
     }
 
+    public static Students fetchStudent(EntityManager em){
+        System.out.println("== Selecionar aluno ==");
+        List<Students> fetched = ManageStudents.listStudents(em);
+
+        ArrayList<Long> ids = new ArrayList<>();
+        for(int i=0; i<fetched.size(); i++)
+            ids.add(fetched.get(i).getId());
+        Collections.sort(ids);
+
+        Long selectedId = null;
+        while(true){
+            selectedId = Utilities.readInt(ids.get(0), ids.getLast(),
+                    "Insira o ID do aluno a selecionar: ");
+            if(ids.contains(selectedId))
+                break;
+            else
+                System.out.println("Este ID não está cadastrado. Tente novamente.\n");
+        }
+
+        Students selectedStudent = null;
+        for(int i=0; i<fetched.size(); i++)
+            if(fetched.get(i).getId() == selectedId){
+                selectedStudent = fetched.get(i);
+                break;
+            }
+            
+        return selectedStudent;
+    }
 }
