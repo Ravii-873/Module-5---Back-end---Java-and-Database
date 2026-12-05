@@ -68,6 +68,17 @@ public class Main {
         System.out.println();
         return op;
     }
+
+    public static int manageCourseMenu(){
+        System.out.println("=== Gerenciamento de cursos ===");
+        System.out.println("~~~ Escolha uma ação ~~~");
+        System.out.println("1. Cadastrar um curso");
+        System.out.println("2. Listar cursos");
+        System.out.println("3. Buscar cursos");
+        System.out.println("0. Voltar");
+
+        return Utilities.readInt(0, 3, "Ação ......: ");
+    }
 }
 
 /*
