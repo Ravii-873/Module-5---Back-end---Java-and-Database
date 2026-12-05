@@ -92,6 +92,30 @@ public class Main {
     public static void manageCourses(EntityManager em){
         switch(manageCourseMenu()){
             case 1:{
+                String name;
+                String description;
+                Integer courseHours;
+                System.out.println("= Cadastrar um curso =");
+                System.out.println("Insira os dados do novo curso:");
+                System.out.print("  Nome ..................: ");
+                name = Utilities.scan.nextLine();
+                System.out.print("  Descrição .............: ");
+                description = Utilities.scan.nextLine();
+                courseHours = Utilities.readInt(0, 20000, "  Carga horária (h) ...: ");
+
+                Courses newCourse = new Courses(name, description, courseHours);
+
+                EntityTransaction trans = em.getTransaction();
+                try {
+                    trans.begin();
+                    em.persist(newCourse);
+                    trans.commit();
+                } catch (Exception e) {
+                    if (trans.isActive())
+                        trans.rollback();
+                    e.printStackTrace();
+                }
+
                 break;
             }
             case 2:{
