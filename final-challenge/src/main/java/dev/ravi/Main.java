@@ -83,7 +83,9 @@ public class Main {
         System.out.println("3. Buscar cursos");
         System.out.println("0. Voltar");
 
-        return Utilities.readInt(0, 3, "Ação ......: ");
+        int op = Utilities.readInt(0, 3, "Ação ......: ");
+        System.out.println();
+        return op;
     }
 
     public static void manageCourses(EntityManager em){
