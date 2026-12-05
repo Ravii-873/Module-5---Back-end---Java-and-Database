@@ -50,22 +50,7 @@ public class ManageCourses {
                     break;
                 }
                 case 2:{
-                    List<Courses> foundCourses = em
-                            .createQuery("SELECT c FROM Courses c", Courses.class)
-                            .getResultList();
-    
-                    System.out.println("= Listar cursos =");
-                    if(foundCourses.size() == 0){
-                        System.out.println("Não foram encontrados quaisquer cursos.");
-                        break;
-                    }
-    
-                    System.out.println("Cursos encontrados (" + foundCourses.size() + "): ");
-                    foundCourses.forEach(c -> {
-                        c.printCourse();
-                        System.out.println();
-                    });
-                
+                    listCourses(em);
                     break;
                 }
                 case 3:{
@@ -106,5 +91,25 @@ public class ManageCourses {
                 }
             }
         }
+    }
+
+    public static List<Courses> listCourses(EntityManager em){
+        List<Courses> foundCourses = em
+                .createQuery("SELECT c FROM Courses c", Courses.class)
+                .getResultList();
+
+        System.out.println("= Listar cursos =");
+        if(foundCourses.size() == 0){
+            System.out.println("Não foram encontrados quaisquer cursos.");
+            return foundCourses;
+        }
+        
+        System.out.println("Cursos encontrados (" + foundCourses.size() + "): ");
+        foundCourses.forEach(c -> {
+            c.printCourse();
+            System.out.println();
+        });
+
+        return foundCourses;
     }
 }
