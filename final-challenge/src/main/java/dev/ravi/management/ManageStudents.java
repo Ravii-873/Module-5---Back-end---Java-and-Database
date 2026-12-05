@@ -4,7 +4,7 @@ import dev.ravi.model.Students;
 import dev.ravi.Utilities;
 import jakarta.persistence.*;
 import java.time.LocalDate;
-// import java.util.List;
+import java.util.List;
 
 public class ManageStudents {
     public static int manageStudentsMenu(){
@@ -60,6 +60,22 @@ public class ManageStudents {
                     break;
                 }
                 case 2:{
+                    List<Students> foundStudents = em
+                            .createQuery("SELECT s FROM Students s", Students.class)
+                            .getResultList();
+                    
+                    System.out.println("= Listar alunos =");
+                    if(foundStudents.size() == 0){
+                        System.out.println("Não foram encontrados quaisquer alunos.");
+                        break;
+                    }
+    
+                    System.out.println("Alunos encontrados (" + foundStudents.size() + "): ");
+                    foundStudents.forEach(c -> {
+                        c.printStudent();
+                        System.out.println();
+                    });
+
                     break;
                 }
                 case 3:{
