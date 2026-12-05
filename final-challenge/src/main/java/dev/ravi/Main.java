@@ -20,7 +20,33 @@ public class Main {
         EntityManager em = emf.createEntityManager();
 
         try {
-            // Transactions code block
+            switch(mainMenu()){
+                // case 1:{
+                //     manageCourses(em);
+                //     break;
+                // }
+                // case 2:{
+                //     manageStudents(em);
+                //     break;
+                // }
+                // case 3:{
+                //     manageEnrollments(em);
+                //     break;
+                // }
+                // case 4:{
+                //     engagementReport(em);
+                //     break;
+                // }
+                // case 0:{
+                //     exit(emf, em);
+                //     break;
+                // }
+                // default:{
+                //     System.out.println("\nErro ao escolher gerenciamento!");
+                //     exit(emf, em);
+                //     break;
+                // }
+            }
         } finally {
             if(em != null && em.isOpen())
                 em.close();
