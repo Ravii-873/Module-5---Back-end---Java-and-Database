@@ -1,6 +1,8 @@
 package dev.ravi.model;
 
 import java.time.LocalDate;
+import java.time.Period;
+
 import jakarta.persistence.*;
 
 @Entity 
@@ -20,6 +22,16 @@ public class Enrollments {
         this.date = LocalDate.now();
     }
     
+    public void printEnrollment(){
+        System.out.println("  Aluno:");
+        System.out.println("    ID: " + student.getId());
+        System.out.println("    Nome: " + student.getName());
+        System.out.println("    Idade: " + Period.between(student.getBirthdate(), LocalDate.now()).getYears() + " anos");
+        System.out.println("  \nCurso:");
+        System.out.println("    ID: " + course.getId());
+        System.out.println("    Nome: " + course.getName());
+    }
+
     @ManyToOne
     private Students student;
 
