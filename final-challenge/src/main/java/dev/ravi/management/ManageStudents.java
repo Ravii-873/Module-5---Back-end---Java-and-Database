@@ -104,10 +104,14 @@ public class ManageStudents {
         }
     }
 
-    public static List<Students> listStudents(EntityManager em){
-        List<Students> foundStudents = em
+    public static List<Students> studentsList(EntityManager em){
+        return em
                 .createQuery("SELECT s FROM Students s", Students.class)
                 .getResultList();
+    }
+
+    public static List<Students> listStudents(EntityManager em){
+        List<Students> foundStudents = studentsList(em);
         
         System.out.println("= Listar alunos =");
         if(foundStudents.size() == 0){
