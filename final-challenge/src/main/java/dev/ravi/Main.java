@@ -28,6 +28,18 @@ public class Main {
                 emf.close();
         }
     }
+
+    public static int mainMenu(){
+        System.out.println("====== Controle de cursos ======");
+        System.out.println("~~~ Escolha um gerenciamento ~~~");
+        System.out.println("1. Gerenciar cursos");
+        System.out.println("2. Gerenciar alunos");
+        System.out.println("3. Gerenciar matrículas");
+        System.out.println("4. Relatório de engajamento");
+        System.out.println("0. Sair");
+
+        return Utilities.readInt(0, 4, "Opção de gerenciamento ...: ");
+    }
 }
 
 /*
