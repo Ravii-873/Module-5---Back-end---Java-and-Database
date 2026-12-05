@@ -29,10 +29,10 @@ public class Main {
                         ManageCourses.manageCourses(em);
                         break;
                     }
-                    // case 2:{
-                    //     manageStudents(em);
-                    //     break;
-                    // }
+                    case 2:{
+                        ManageStudents.manageStudents(em);
+                        break;
+                    }
                     // case 3:{
                     //     manageEnrollments(em);
                     //     break;
