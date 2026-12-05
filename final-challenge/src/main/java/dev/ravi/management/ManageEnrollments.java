@@ -2,7 +2,8 @@ package dev.ravi.management;
 
 import dev.ravi.model.*;
 import dev.ravi.Utilities;
-import jakarta.persistence.EntityManager;
+import jakarta.persistence.*;
+// import java.util.List;
 
 public class ManageEnrollments {
     public static int manageEnrollmentsMenu(){
@@ -40,12 +41,25 @@ public class ManageEnrollments {
                     System.out.println();
 
                     Enrollments enrollment = new Enrollments(student, course);
-                    System.out.println("[ Matrícula realizada com sucesso! ]");
-                    enrollment.printEnrollment();
+                    EntityTransaction trans = em.getTransaction();
+                    try {
+                        trans.begin();
+                        em.persist(enrollment);
+
+                        System.out.println("[ Matrícula realizada com sucesso! ]");
+                        enrollment.printEnrollment();
+
+                        trans.commit();
+                    } catch (Exception e) {
+                        if (trans.isActive())
+                            trans.rollback();
+                        e.printStackTrace();
+                    }
 
                     break;
                 }
                 case 2:{
+                    listEnrollments(em);
                     break;
                 }
                 case 0:{
