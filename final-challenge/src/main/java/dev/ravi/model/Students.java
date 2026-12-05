@@ -28,9 +28,9 @@ public class Students {
     public void printStudent(){
         DateTimeFormatter br = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         System.out.println("  ID ............: " + id);
-        System.out.println("  Nome ..........:" + name);
+        System.out.println("  Nome ..........: " + name);
         System.out.println("  Email .........: " + email);
-        System.out.println("  Nascimento: ...:" + birthdate.format(br));
+        System.out.println("  Nascimento: ...: " + birthdate.format(br));
     }
 
     @OneToMany(mappedBy = "student")
