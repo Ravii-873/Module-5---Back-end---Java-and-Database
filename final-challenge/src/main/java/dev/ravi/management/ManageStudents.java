@@ -1,6 +1,5 @@
 package dev.ravi.management;
 
-import dev.ravi.model.Courses;
 import dev.ravi.model.Students;
 import dev.ravi.Utilities;
 import jakarta.persistence.*;
