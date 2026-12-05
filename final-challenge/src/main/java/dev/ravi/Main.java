@@ -33,10 +33,10 @@ public class Main {
                         ManageStudents.manageStudents(em);
                         break;
                     }
-                    // case 3:{
-                    //     manageEnrollments(em);
-                    //     break;
-                    // }
+                    case 3:{
+                        ManageEnrollments.manageEnrollments(em);
+                        break;
+                    }
                     // case 4:{
                     //     engagementReport(em);
                     //     break;
