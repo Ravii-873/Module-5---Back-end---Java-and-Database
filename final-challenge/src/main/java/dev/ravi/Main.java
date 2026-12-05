@@ -9,10 +9,6 @@ public class Main {
 
         try {
             // Transactions code block
-        } catch (Exception e) {
-            if (em.getTransaction().isActive())
-                em.getTransaction().rollback();
-            e.printStackTrace();
         } finally {
             if(em != null && em.isOpen())
                 em.close();
@@ -21,3 +17,11 @@ public class Main {
         }
     }
 }
+
+/*
+catch (Exception e) {
+    if (em.getTransaction().isActive())
+        em.getTransaction().rollback();
+    e.printStackTrace();
+}
+*/
