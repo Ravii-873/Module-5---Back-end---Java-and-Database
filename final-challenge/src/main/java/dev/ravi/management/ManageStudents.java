@@ -60,22 +60,7 @@ public class ManageStudents {
                     break;
                 }
                 case 2:{
-                    List<Students> foundStudents = em
-                            .createQuery("SELECT s FROM Students s", Students.class)
-                            .getResultList();
-                    
-                    System.out.println("= Listar alunos =");
-                    if(foundStudents.size() == 0){
-                        System.out.println("Não foram encontrados quaisquer alunos.");
-                        break;
-                    }
-    
-                    System.out.println("Alunos encontrados (" + foundStudents.size() + "): ");
-                    foundStudents.forEach(c -> {
-                        c.printStudent();
-                        System.out.println();
-                    });
-
+                    listStudents(em);
                     break;
                 }
                 case 3:{
@@ -116,4 +101,25 @@ public class ManageStudents {
             }
         }
     }
+
+    public static List<Students> listStudents(EntityManager em){
+        List<Students> foundStudents = em
+                .createQuery("SELECT s FROM Students s", Students.class)
+                .getResultList();
+        
+        System.out.println("= Listar alunos =");
+        if(foundStudents.size() == 0){
+            System.out.println("Não foram encontrados quaisquer alunos.");
+            return foundStudents;
+        }
+        
+        System.out.println("Alunos encontrados (" + foundStudents.size() + "): ");
+        foundStudents.forEach(c -> {
+            c.printStudent();
+            System.out.println();
+        });
+
+        return foundStudents;
+    }
+
 }
