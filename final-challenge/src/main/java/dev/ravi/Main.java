@@ -167,7 +167,7 @@ public class Main {
                 break;
             }
             case 0:{
-                break;
+                return;
             }
             default:{
                 System.out.println("\nErro ao escolher ação!");
