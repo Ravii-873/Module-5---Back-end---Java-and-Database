@@ -20,32 +20,38 @@ public class Main {
         EntityManager em = emf.createEntityManager();
 
         try {
-            switch(mainMenu()){
-                // case 1:{
-                //     manageCourses(em);
-                //     break;
-                // }
-                // case 2:{
-                //     manageStudents(em);
-                //     break;
-                // }
-                // case 3:{
-                //     manageEnrollments(em);
-                //     break;
-                // }
-                // case 4:{
-                //     engagementReport(em);
-                //     break;
-                // }
-                // case 0:{
-                //     exit(emf, em);
-                //     break;
-                // }
-                // default:{
-                //     System.out.println("\nErro ao escolher gerenciamento!");
-                //     exit(emf, em);
-                //     break;
-                // }
+            System.out.println();
+            
+            while(true){
+                switch(mainMenu()){
+                    case 1:{
+                        manageCourses(em);
+                        break;
+                    }
+                    // case 2:{
+                    //     manageStudents(em);
+                    //     break;
+                    // }
+                    // case 3:{
+                    //     manageEnrollments(em);
+                    //     break;
+                    // }
+                    // case 4:{
+                    //     engagementReport(em);
+                    //     break;
+                    // }
+                    case 0:{
+                        exit(emf, em);
+                        break;
+                    }
+                    default:{
+                        System.out.println("\nErro ao escolher gerenciamento!");
+                        exit(emf, em);
+                        break;
+                    }
+                }
+                
+                System.out.println("\n\n\n");
             }
         } finally {
             if(em != null && em.isOpen())
