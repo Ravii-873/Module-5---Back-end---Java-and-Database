@@ -101,7 +101,7 @@ public class Main {
                 name = Utilities.scan.nextLine();
                 System.out.print("  Descrição .............: ");
                 description = Utilities.scan.nextLine();
-                courseHours = Utilities.readInt(0, 20000, "  Carga horária (h) ...: ");
+                courseHours = Utilities.readInt(0, 20000, "  Carga horária (h) .....: ");
 
                 Courses newCourse = new Courses(name, description, courseHours);
 
