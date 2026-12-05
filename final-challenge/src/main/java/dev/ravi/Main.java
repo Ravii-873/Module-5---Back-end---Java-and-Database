@@ -78,7 +78,7 @@ public class Main {
     }
 
     public static int manageCourseMenu(){
-        System.out.println("=== Gerenciamento de cursos ===");
+        System.out.println("\n=== Gerenciamento de cursos ===");
         System.out.println("~~~ Escolha uma ação ~~~");
         System.out.println("1. Cadastrar um curso");
         System.out.println("2. Listar cursos");
