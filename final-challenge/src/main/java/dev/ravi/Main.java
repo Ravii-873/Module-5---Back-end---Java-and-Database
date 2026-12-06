@@ -37,10 +37,10 @@ public class Main {
                         ManageEnrollments.manageEnrollments(em);
                         break;
                     }
-                    // case 4:{
-                    //     engagementReport(em);
-                    //     break;
-                    // }
+                    case 4:{
+                        EngagementReport.generateReport(em);
+                        break;
+                    }
                     case 0:{
                         exit(emf, em);
                         break;
