@@ -1,0 +1,1 @@
+CREATE DATABASE final_challenge_db;
