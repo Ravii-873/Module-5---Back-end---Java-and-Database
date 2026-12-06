@@ -52,7 +52,7 @@ public class Main {
                     }
                 }
                 
-                System.out.println("\n\n\n");
+                System.out.println("\n\n");
             }
         } finally {
             if(em != null && em.isOpen())
