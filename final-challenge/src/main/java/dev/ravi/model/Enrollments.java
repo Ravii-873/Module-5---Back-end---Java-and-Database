@@ -45,6 +45,12 @@ public class Enrollments {
     public LocalDate getDate() {
         return date;
     }
+    public Students getStudent() {
+        return student;
+    }
+    public Courses getCourse() {
+        return course;
+    }
     public void setDate(LocalDate date) {
         this.date = date;
     }
