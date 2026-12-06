@@ -76,11 +76,3 @@ public class Main {
         return op;
     }
 }
-
-/*
-catch (Exception e) {
-    if (em.getTransaction().isActive())
-        em.getTransaction().rollback();
-    e.printStackTrace();
-}
-*/
