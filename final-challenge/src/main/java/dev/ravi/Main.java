@@ -12,7 +12,7 @@ public class Main {
 
         Utilities.scan.close();
 
-        System.out.println("=== Obrigado por utilizar! ===");
+        System.out.println("=== Obrigado por utilizar! ===\n");
         System.exit(0);
     }
 
