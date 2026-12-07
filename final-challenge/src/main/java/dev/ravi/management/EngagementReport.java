@@ -50,7 +50,10 @@ public class EngagementReport {
 
         System.out.println("\n===== Relatório de engajamento =====\n");
         coursesData.forEach((courseId, cdDto) -> {
-            double averageAgeDays = cdDto.getAgesSum() / cdDto.getTotalStudents();
+            double averageAgeDays;
+            if(cdDto.getTotalStudents() != 0)
+                averageAgeDays = cdDto.getAgesSum() / cdDto.getTotalStudents();
+            else averageAgeDays = 0;
             double averageAgeYears = averageAgeDays / 365.25;
             
             System.out.println("  Curso: ");

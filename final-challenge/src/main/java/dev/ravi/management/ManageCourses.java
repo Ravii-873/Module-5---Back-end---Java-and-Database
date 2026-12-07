@@ -43,9 +43,11 @@ public class ManageCourses {
                         trans.begin();
                         em.persist(newCourse);
                         trans.commit();
+                        System.out.println("\n[ Curso cadastrado com sucesso! ]");
                     } catch (Exception e) {
                         if (trans.isActive())
                             trans.rollback();
+                        System.out.println("\n[ Erro ao cadastrar curso! ]");
                         e.printStackTrace();
                     }
     
