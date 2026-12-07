@@ -53,9 +53,11 @@ public class ManageStudents {
                         trans.begin();
                         em.persist(newStudent);
                         trans.commit();
+                        System.out.println("\n[ Aluno cadastrado com sucesso! ]");
                     } catch (Exception e) {
                         if (trans.isActive())
                             trans.rollback();
+                        System.out.println("\n[ Erro ao cadastrar aluno! ]");
                         e.printStackTrace();
                     }
 
